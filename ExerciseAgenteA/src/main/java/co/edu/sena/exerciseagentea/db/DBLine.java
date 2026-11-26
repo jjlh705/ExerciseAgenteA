@@ -4,11 +4,8 @@
  */
 package co.edu.sena.exerciseagentea.db;
 
-import Utils.MessageUtils;
-import static co.edu.sena.exerciseagentea.db.DBConnection.connection;
-import static co.edu.sena.exerciseagentea.db.DBConnection.statement;
+import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
 import co.edu.sena.exerciseagentea.model.Line;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -17,21 +14,20 @@ import java.util.List;
 
 /**
  * Fecha: 25 / 11 / 2026
- * @author Juan José lozano holguín
- * Objetivo: Clase para conexion a tabla line
+ * @author Juan José Lozano Holguín
+ * Objetivo: clase para conexion a tabla line
  */
 public class DBLine extends DBConnection{
-
-    private int id;
+    
     public void insert(Line line)
     {
-        try{
-            connect();
+        try {
+            connect();            
             String sql = "insert into line(name) values (?)";
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setString(1, line.getName());
             ps.executeUpdate();
-            ps.close();
+            ps.close();            
         } catch (SQLException e) {
             MessageUtils.getInstance().showError("Error al insertar la línea " + e.getMessage());
         }
@@ -41,37 +37,44 @@ public class DBLine extends DBConnection{
         }
     }
     
-    public void update(Line line) {
-        try{
-            connect();
-        String sql = "update line set name = ? where id = ?";
-        PreparedStatement ps = connection.prepareStatement(sql);
-        ps.setString(1, line.getName());
-        ps.setInt(2, line.getId());
-        ps.executeUpdate();
-        ps.close();
+    public void update(Line line)
+    {
+        try {
+            connect();            
+            String sql = "update line set name = ? where id = ?";
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, line.getName());
+            ps.setInt(2, line.getId());
+            ps.executeUpdate();
+            ps.close();            
         } catch (SQLException e) {
             MessageUtils.getInstance().showError("Error al modificar la línea " + e.getMessage());
         }
-        
-        
-        
+        finally
+        {
+            disconnect();
+        }
     }
     
-    public void delete(Line line) {
-        try{
-            connect();
+    public void delete(int id)
+    {
+        try {
+            connect();            
             String sql = "delete from line where id = ?";
-            PreparedStatement ps = connection.prepareStatement(sql);
+            PreparedStatement ps = connection.prepareStatement(sql);            
             ps.setInt(1, id);
             ps.executeUpdate();
-            ps.close();
+            ps.close();            
         } catch (SQLException e) {
             MessageUtils.getInstance().showError("Error al eliminar la línea " + e.getMessage());
-        }       
+        }
+        finally
+        {
+            disconnect();
+        }
     }
     
-    public List<Line> findALL()
+    public List<Line> findAll()
     {
         List<Line> result = new ArrayList<>();
         try {
@@ -98,7 +101,7 @@ public class DBLine extends DBConnection{
         
         return result;
     }
-   
+    
     public Line find(int id)
     {
         Line line = null;
@@ -111,11 +114,11 @@ public class DBLine extends DBConnection{
             
             if(resultSet.next())
             {
-                line = new Line(resultSet.getInt("id"), resultSet.getString("name"));
+                line = new Line(resultSet.getInt("id"), resultSet.getString("name"));                
             }
             
             resultSet.close();
-            ps.close();
+            ps.close();            
         } catch (SQLException e) {
             MessageUtils.getInstance().showError("Error al consultar las líneas " + e.getMessage());
         }

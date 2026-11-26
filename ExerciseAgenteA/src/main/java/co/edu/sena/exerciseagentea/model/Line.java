@@ -5,30 +5,28 @@
 package co.edu.sena.exerciseagentea.model;
 
 /**
- * fecha:29/10/2026
- * objetivo: hacer el modelo de linea
+ * Fecha: 29 / 10 / 2026
  * @author Juan José Lozano Holguín
+ * Objetivo: modelo línea
  */
-
 public class Line {
-
-    private int number;
+    private int id;
     private String name;
-
+    
     public Line() {
     }
 
-    public Line(int number, String name) {
-        this.number = number;
+    public Line(int id, String name) {
+        this.id = id;
         this.name = name;
     }
 
-    public int getNumber() {
-        return number;
+    public int getId() {
+        return id;
     }
 
-    public void setNumber(int number) {
-        this.number = number;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -41,11 +39,14 @@ public class Line {
 
     @Override
     public String toString() {
-        return "Line{" + "number=" + number + ", name=" + name + '}';
-    }
+        return name;
+    }    
 
-    public void setId(int parseInt) {
+    public void setNumber(int selectedNumber) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
+    public Object getNumber() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

@@ -7,7 +7,7 @@ package co.edu.sena.exerciseagentea.db;
 /**
  * Fecha: 25 / 11 / 2026
  * @author Juan José Lozano Holguín
- * Objetivo: Clase para probar conexión a base de datos.
+ * Objetivo: clase para probar conexion a base de datos
  */
 public class TestConnection {
     public static void main(String[] args) {

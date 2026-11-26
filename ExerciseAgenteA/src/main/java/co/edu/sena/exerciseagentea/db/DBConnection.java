@@ -4,7 +4,7 @@
  */
 package co.edu.sena.exerciseagentea.db;
 
-import Utils.MessageUtils;
+import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -13,7 +13,7 @@ import java.sql.Statement;
 /**
  * Fecha: 25 / 11 / 2026
  * @author Juan José Lozano Holguín
- * Objetivo: Clase para conexión a base de datos
+ * Objetivo: clase para conexion a base de datos
  */
 public class DBConnection {
     public static Connection connection;
@@ -26,16 +26,16 @@ public class DBConnection {
     
     public void connect()
     {
-        try{
+        try {
             Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
             connection = DriverManager.getConnection("jdbc:mysql://" + HOST + ":" + PORT +
-                    "/" + DATABASE_NAME, USER, PASSWORD);
-            IO.print("jdbc:mysql://" + HOST + ":" + PORT + "/" + DATABASE_NAME);
+                                                        "/" + DATABASE_NAME, USER, PASSWORD);
+            IO.println("jdbc:mysql://" + HOST + ":" + PORT + "/" + DATABASE_NAME);
             statement = connection.createStatement();
-            IO.print("\nConectado...");
+            IO.println("Conectado...");
         } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | SQLException e) {
             MessageUtils.getInstance().showError("Error de conexión a la base de datos: " + 
-                    e.getMessage());
+                                                    e.getMessage());
         }
     }
     
@@ -50,10 +50,10 @@ public class DBConnection {
             {
                 connection.close();
             }
-            IO.print("\nDesconectado...");
-        } catch (SQLException e){
-            MessageUtils.getInstance().showError("Error de desconectándose a la base de datos: " + 
-                    e.getMessage());
+            IO.println("Desconectado...");
+        } catch (SQLException e) {
+            MessageUtils.getInstance().showError("Error desconectándose de la base de datos: " + 
+                                                    e.getMessage());
         }
-    }
+    }   
 }
