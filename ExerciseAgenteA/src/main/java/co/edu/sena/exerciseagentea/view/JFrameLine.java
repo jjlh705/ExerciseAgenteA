@@ -6,7 +6,7 @@ package co.edu.sena.exerciseagentea.view;
 
 import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
 import co.edu.sena.exerciseagentea.controller.ILineController;
-import co.edu.sena.exerciseagentea.controller.LineController;
+import co.edu.sena.exerciseagentea.controller.UserController1;
 import co.edu.sena.exerciseagentea.model.Line;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -19,7 +19,7 @@ import javax.swing.table.DefaultTableModel;
 public class JFrameLine extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameLine.class.getName());
-    private final ILineController lineController = new LineController();
+    private final ILineController lineController = new UserController1();
     
     
     /**
