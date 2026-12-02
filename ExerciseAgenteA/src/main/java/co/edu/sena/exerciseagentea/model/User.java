@@ -4,7 +4,6 @@
  */
 package co.edu.sena.exerciseagentea.model;
 
-
 /**
  * Fecha: 26 / 11 / 2026
  * @author Juan José Lozano Holguín
@@ -91,6 +90,4 @@ public class User {
     public Object getFullame() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-
-    
 }

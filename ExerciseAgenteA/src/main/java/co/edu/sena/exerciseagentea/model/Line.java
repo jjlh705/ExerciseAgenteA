@@ -10,9 +10,10 @@ package co.edu.sena.exerciseagentea.model;
  * Objetivo: modelo línea
  */
 public class Line {
+
     private int id;
     private String name;
-    
+
     public Line() {
     }
 
@@ -40,13 +41,5 @@ public class Line {
     @Override
     public String toString() {
         return name;
-    }    
-
-    public void setNumber(int selectedNumber) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    public Object getNumber() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
