@@ -7,13 +7,12 @@ package co.edu.sena.exerciseagentea.controller;
 import co.edu.sena.exerciseagentea.data.DataStore;
 import co.edu.sena.exerciseagentea.db.DBLine;
 import co.edu.sena.exerciseagentea.model.Line;
-
 import java.util.List;
 
 
 /**
- * Fecha: 29/10/2026
- * @author camilo
+ * Fecha: 29 / 10 / 2026
+ * @author Juan José Lozano Holguín
  * Objetivo: controlador linea
  */
 public class LineController implements ILineController {
@@ -86,13 +85,12 @@ public class LineController implements ILineController {
             throw new Exception("El id es obligatorio");
         }
         
-        return (Line) dbLine.find(id);
+        return dbLine.find(id);
     }
 
     @Override
-     public List<Line> findAll() throws Exception {
+    public List<Line> findAll() throws Exception {
         return dbLine.findAll();
-                
     }
     
 }

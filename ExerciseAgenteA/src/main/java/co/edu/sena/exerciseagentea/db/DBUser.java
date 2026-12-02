@@ -131,7 +131,7 @@ public class DBUser extends DBConnection {
         User user = null;
         try {
             connect();
-            String query = "select * from user, role where user.role_id = role.id";
+            String query = "select * from user, role where user.id = ? and user.role_id = role.id";
             PreparedStatement ps = connection.prepareCall(query);
             ps.setInt(1, id);
             ResultSet resultSet = ps.executeQuery(query);

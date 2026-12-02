@@ -12,7 +12,7 @@ import java.util.List;
  * @author Juan José Lozano Holguín
  * Objetivo: interface controlador rol
  */
-public interface IRolerController {
+public interface IRoleController {    
     public Role find(int id) throws Exception;
     public List<Role> findAll() throws Exception;
 }

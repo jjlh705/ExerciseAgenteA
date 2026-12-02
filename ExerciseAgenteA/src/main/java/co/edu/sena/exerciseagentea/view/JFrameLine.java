@@ -6,7 +6,7 @@ package co.edu.sena.exerciseagentea.view;
 
 import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
 import co.edu.sena.exerciseagentea.controller.ILineController;
-import co.edu.sena.exerciseagentea.controller.UserController1;
+import co.edu.sena.exerciseagentea.controller.LineController;
 import co.edu.sena.exerciseagentea.model.Line;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -19,7 +19,7 @@ import javax.swing.table.DefaultTableModel;
 public class JFrameLine extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JFrameLine.class.getName());
-    private final ILineController lineController = new UserController1();
+    private final ILineController lineController = new LineController();
     
     
     /**
@@ -82,27 +82,27 @@ public class JFrameLine extends javax.swing.JFrame {
 
         jLabelStatus.setText("Nombre:");
 
-        jButtonInsert.setBackground(new java.awt.Color(204, 102, 255));
+        jButtonInsert.setBackground(new java.awt.Color(153, 51, 255));
         jButtonInsert.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButtonInsert.setForeground(new java.awt.Color(255, 255, 255));
         jButtonInsert.setText("Crear");
         jButtonInsert.addActionListener(this::jButtonInsertActionPerformed);
 
-        jButtonUpdate.setBackground(new java.awt.Color(204, 102, 255));
+        jButtonUpdate.setBackground(new java.awt.Color(153, 51, 255));
         jButtonUpdate.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButtonUpdate.setForeground(new java.awt.Color(255, 255, 255));
         jButtonUpdate.setText("Modificar");
         jButtonUpdate.setEnabled(false);
         jButtonUpdate.addActionListener(this::jButtonUpdateActionPerformed);
 
-        jButtonDelete.setBackground(new java.awt.Color(204, 102, 255));
+        jButtonDelete.setBackground(new java.awt.Color(153, 51, 255));
         jButtonDelete.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButtonDelete.setForeground(new java.awt.Color(255, 255, 255));
         jButtonDelete.setText("Eliminar");
         jButtonDelete.setEnabled(false);
         jButtonDelete.addActionListener(this::jButtonDeleteActionPerformed);
 
-        jButtonClean.setBackground(new java.awt.Color(204, 102, 255));
+        jButtonClean.setBackground(new java.awt.Color(153, 51, 255));
         jButtonClean.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButtonClean.setForeground(new java.awt.Color(255, 255, 255));
         jButtonClean.setText("Limpiar");
@@ -152,7 +152,7 @@ public class JFrameLine extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                        .addGap(0, 9, Short.MAX_VALUE)))
+                        .addGap(0, 17, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(

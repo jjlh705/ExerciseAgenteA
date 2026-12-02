@@ -19,5 +19,3 @@ public interface IShedController {
     public Shed find(int number) throws Exception;
     public List<Shed> findAll() throws Exception;
 }
-    
-

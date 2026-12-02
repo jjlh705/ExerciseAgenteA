@@ -13,13 +13,13 @@ import java.util.List;
  * @author Juan José Lozano Holguín
  * Objetivo: controlador rol
  */
-public class RoleController implements IRolerController{
+public class RoleController implements IRoleController{
 
     private DBRole dbRole = new DBRole();
     
     @Override
     public Role find(int id) throws Exception {
-         if(id == 0)
+        if(id == 0)
         {
             throw new Exception("El id es obligatorio");
         }
@@ -29,6 +29,7 @@ public class RoleController implements IRolerController{
 
     @Override
     public List<Role> findAll() throws Exception {
-        return dbRole.findALL();
+        return dbRole.findAll();
     }
+    
 }

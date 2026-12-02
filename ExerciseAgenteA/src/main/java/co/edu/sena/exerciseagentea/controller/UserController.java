@@ -8,19 +8,20 @@ import co.edu.sena.exerciseagentea.db.DBUser;
 import co.edu.sena.exerciseagentea.model.User;
 import java.util.List;
 
+
 /**
  * Fecha: 26 / 11 / 2026
  * @author Juan José Lozano Holguín
- * Objetivo: controlador user
+ * Objetivo: controlador usuario
  */
-public abstract class UserController implements IUserController {
-    private DBUser dbuser = new DBUser();
+public class UserController implements IUserController {
+    private DBUser dbUser = new DBUser();    
 
     @Override
     public void insert(User user) throws Exception {
-        if (user == null)
+        if(user == null)
         {
-            throw new Exception("El usuario esta vacio");
+            throw new Exception("El usuario está vacío");
         }
         
         if(user.getDocument() == 0)
@@ -32,27 +33,30 @@ public abstract class UserController implements IUserController {
         {
             throw new Exception("El nombre es obligatorio");
         }
+        
         if("".equals(user.getEmail()))
         {
             throw new Exception("El correo es obligatorio");
         }
+        
         if("".equals(user.getPassword()))
         {
-            throw new Exception("La contraseña es obligatoria");
+            throw new Exception("El estado es obligatorio");
         }
+        
         if(user.getRole() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
         
-        dbuser.insert(user);
+        dbUser.insert(user);
     }
 
     @Override
     public void update(User user) throws Exception {
-        if (user == null)
+        if(user == null)
         {
-            throw new Exception("El usuario esta vacio");
+            throw new Exception("El usuario está vacío");
         }
         
         if(user.getDocument() == 0)
@@ -64,59 +68,62 @@ public abstract class UserController implements IUserController {
         {
             throw new Exception("El nombre es obligatorio");
         }
+        
         if("".equals(user.getEmail()))
         {
             throw new Exception("El correo es obligatorio");
         }
+        
         if("".equals(user.getPassword()))
         {
-            throw new Exception("La contraseña es obligatoria");
+            throw new Exception("El estado es obligatorio");
         }
+        
         if(user.getRole() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
         
-        //verificar existencia del galpon a actualizar 
+        //verificar existencia antes de actualizar
         User userExist = find(user.getId());
         if(userExist == null)
         {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbuser.update(user);
+        dbUser.update(user);
     }
 
     @Override
     public void delete(int id) throws Exception {
         if(id == 0)
         {
-            throw new Exception("El numero es obligatorio");
+            throw new Exception("El id es obligatorio");
         }
         
-        //verificar existencia del galpon a eliminar
+        //verificar existencia de la linea a eliminar
         User userExist = find(id);
         if(userExist == null)
         {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbuser.delete(id);
+        dbUser.delete(id);
     }
 
     @Override
     public User find(int id) throws Exception {
         if(id == 0)
         {
-            throw new Exception("El numero es obligatorio");
+            throw new Exception("El id es obligatorio");
         }
         
-        
-        return dbuser.find(id);
+        return dbUser.find(id);
     }
 
     @Override
     public List<User> findAll() throws Exception {
-        return dbuser.findAll();
+        return dbUser.findAll();
     }
+    
 }
