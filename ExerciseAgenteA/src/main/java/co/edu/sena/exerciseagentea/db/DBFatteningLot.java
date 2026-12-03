@@ -6,7 +6,7 @@ package co.edu.sena.exerciseagentea.db;
 
 import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
 import static co.edu.sena.exerciseagentea.db.DBConnection.connection;
-import co.edu.sena.exerciseagentea.model.Fattening_lot;
+import co.edu.sena.exerciseagentea.model.FatteningLot;
 import co.edu.sena.exerciseagentea.model.Line;
 import co.edu.sena.exerciseagentea.model.Shed;
 import java.sql.PreparedStatement;
@@ -18,11 +18,11 @@ import java.util.List;
 /**
  * Fecha: 02 / 12 / 2026
  * @author Juan José Lozano Holguín
- * Objetivo: clase para conexion a tabla Fattening_lot 
+Objetivo: clase para conexion a tabla FatteningLot 
  */
-public class DBFattening_lot extends DBConnection {
-    public void insert(Fattening_lot fatteningLot) {
-        String query = "INSERT INTO Fattening_lote (lot_code, birthdate, density, initial_number, final_number, initial_weight, line_id, shed_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+public class DBFatteningLot extends DBConnection {
+    public void insert(FatteningLot fatteningLot) {
+        String query = "insert into fattening_lot values (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             connect();
             try (PreparedStatement ps = connection.prepareStatement(query)) {
@@ -44,7 +44,7 @@ public class DBFattening_lot extends DBConnection {
         }
     }
 
-    public void update(Fattening_lot fatteningLot) {
+    public void update(FatteningLot fatteningLot) {
         String query = "UPDATE Fattening_lote SET lot_code = ?, birthdate = ?, density = ?, initial_number = ?, final_number = ?, initial_weight = ?, line_id = ?, shed_id = ? WHERE id = ?";
         try {
             connect();
@@ -68,7 +68,7 @@ public class DBFattening_lot extends DBConnection {
     }
 
     public void delete(int id) {
-        String query = "DELETE FROM Fattening_lote WHERE id = ?";
+        String query = "delete from Fattening_lote where id = ?";
         try {
             connect();
             try (PreparedStatement ps = connection.prepareStatement(query)) {
@@ -82,9 +82,9 @@ public class DBFattening_lot extends DBConnection {
         }
     }
 
-    public List<Fattening_lot> findAll() {
-        List<Fattening_lot> result = new ArrayList<>();
-        String query = "SELECT * FROM Fattening_lote";
+    public List<FatteningLot> findAll() {
+        List<FatteningLot> result = new ArrayList<>();
+        String query = "select * from Fattening_lote";
         try {
             connect();
             try (PreparedStatement ps = connection.prepareStatement(query);
@@ -101,9 +101,9 @@ public class DBFattening_lot extends DBConnection {
         return result;
     }
 
-    public Fattening_lot find(int id) {
-        Fattening_lot fatteningLot = null;
-        String query = "SELECT * FROM Fattening_lote WHERE id = ?";
+    public FatteningLot find(int id) {
+        FatteningLot fatteningLot = null;
+        String query = "select * from Fattening_lote where id = ?";
         try {
             connect();
             try (PreparedStatement ps = connection.prepareStatement(query)) {
@@ -122,12 +122,12 @@ public class DBFattening_lot extends DBConnection {
         return fatteningLot;
     }
 
-    private Fattening_lot build(ResultSet rs) throws SQLException {
+    private FatteningLot build(ResultSet rs) throws SQLException {
         Line line = new Line();
         line.setId(rs.getInt("line_id"));
         Shed shed = new Shed();
         shed.setId(rs.getInt("shed_id"));
-        Fattening_lot fatteningLot = new Fattening_lot();
+        FatteningLot fatteningLot = new FatteningLot();
         fatteningLot.setId(rs.getInt("id"));
         fatteningLot.setLot_code(rs.getString("lot_code"));
         fatteningLot.setBirthdate(rs.getDate("birthdate"));

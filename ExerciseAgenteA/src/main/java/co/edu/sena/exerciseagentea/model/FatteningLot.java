@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package co.edu.sena.exerciseagentea.model;
 
 import java.sql.Date;
@@ -9,9 +5,9 @@ import java.sql.Date;
 /**
  * Fecha: 02 / 12 / 2026
  * @author Juan José Lozano Holguín
- * Objetivo: modelo engorde
+ * Objetivo: modelo lote engorde
  */
-public class Fattening_lot {
+public class FatteningLot {
     private int id;
     private String lot_code;
     private Date birthdate;
@@ -22,10 +18,10 @@ public class Fattening_lot {
     private Line line_id;
     private Shed shed_id;
 
-    public Fattening_lot() {
+    public FatteningLot() {
     }
 
-    public Fattening_lot(int id, String lot_code, Date birthdate, int density, int initial_number, int final_number, Double initial_weight, Line line_id, Shed shed_id) {
+    public FatteningLot(int id, String lot_code, Date birthdate, int density, int initial_number, int final_number, Double initial_weight, Line line_id, Shed shed_id) {
         this.id = id;
         this.lot_code = lot_code;
         this.birthdate = birthdate;
@@ -109,24 +105,29 @@ public class Fattening_lot {
         this.shed_id = shed_id;
     }
 
-    @Override
-    public String toString() {
-        return "Fattening_lot{" + "id=" + id + ", lot_code=" + lot_code + ", birthdate=" + birthdate + ", density=" + density + ", initial_number=" + initial_number + ", final_number=" + final_number + ", initial_weight=" + initial_weight + ", line_id=" + line_id + ", shed_id=" + shed_id + '}';
-    } 
+    // Métodos para obtener y establecer la línea
+
+    public Line getLine() {
+        return line_id;
+    }
 
     public void setLine(Line line) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.line_id = line;
+    }
+
+    // Métodos para obtener y establecer el galpón
+
+    public Shed getShed() {
+        return shed_id;
     }
 
     public void setShed(Shed shed) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.shed_id = shed;
     }
 
-    public Object getLine() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    public Object getShed() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    @Override
+    public String toString() {
+        return "Fattening_lot{ id=" + id + ", lot_code=" + lot_code + ", birthdate=" + birthdate + ", density=" + density + ", initial_number=" + initial_number
+            + ", final_number=" + final_number + ", initial_weight=" + initial_weight + ", line_id=" + line_id + ", shed_id=" + shed_id + '}';
     }
 }
