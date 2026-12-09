@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package co.edu.sena.exerciseagentea.MessageUtils;
+package co.edu.sena.exerciseagentea.utils;
 
 import javax.swing.JOptionPane;
 
 /**
- * objetivo: utileria para mensajes y galpon
- * fecha:28/10/2026
- * @author camilo
+ * Fecha: 28 / 10 / 2026
+ * @author Juan José Lozano Holguín
+ * Objetivo: utileria para mensajes y galpon
  */
 public class MessageUtils {
     private static MessageUtils instance = null;
@@ -22,7 +22,6 @@ public class MessageUtils {
         {
             instance = new MessageUtils();
         }
-        
         return instance;
     }
 
@@ -45,5 +44,5 @@ public class MessageUtils {
     {
       return JOptionPane.showConfirmDialog(null, message, "Confirmacion", JOptionPane.YES_NO_OPTION);
     }
-    
 }
+

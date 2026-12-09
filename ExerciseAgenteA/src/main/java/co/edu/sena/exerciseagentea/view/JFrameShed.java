@@ -4,7 +4,7 @@
  */
 package co.edu.sena.exerciseagentea.view;
 
-import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
+import co.edu.sena.exerciseagentea.utils.MessageUtils;
 import co.edu.sena.exerciseagentea.controller.IShedController;
 import co.edu.sena.exerciseagentea.controller.ShedController;
 import co.edu.sena.exerciseagentea.model.Shed;

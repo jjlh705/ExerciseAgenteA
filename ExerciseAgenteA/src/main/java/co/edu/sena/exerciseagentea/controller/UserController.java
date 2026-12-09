@@ -4,8 +4,8 @@
  */
 package co.edu.sena.exerciseagentea.controller;
 
-import co.edu.sena.exerciseagentea.db.DBUser;
 import co.edu.sena.exerciseagentea.model.User;
+import co.edu.sena.exerciseagentea.persistence.UserFacade;
 import java.util.List;
 
 
@@ -15,7 +15,7 @@ import java.util.List;
  * Objetivo: controlador usuario
  */
 public class UserController implements IUserController {
-    private DBUser dbUser = new DBUser();    
+    private UserFacade userFacade = new UserFacade();    
 
     @Override
     public void insert(User user) throws Exception {
@@ -44,12 +44,12 @@ public class UserController implements IUserController {
             throw new Exception("El estado es obligatorio");
         }
         
-        if(user.getRole() == null)
+        if(user.getRoleId() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
         
-        dbUser.insert(user);
+        userFacade.create(user);
     }
 
     @Override
@@ -79,7 +79,7 @@ public class UserController implements IUserController {
             throw new Exception("El estado es obligatorio");
         }
         
-        if(user.getRole() == null)
+        if(user.getRoleId() == null)
         {
             throw new Exception("El rol es obligatorio");
         }
@@ -91,7 +91,7 @@ public class UserController implements IUserController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbUser.update(user);
+        userFacade.edit(user);
     }
 
     @Override
@@ -108,7 +108,7 @@ public class UserController implements IUserController {
             throw new Exception("No existe el registro a actualizar");
         }
         
-        dbUser.delete(id);
+        userFacade.remove(userExist);
     }
 
     @Override
@@ -118,12 +118,12 @@ public class UserController implements IUserController {
             throw new Exception("El id es obligatorio");
         }
         
-        return dbUser.find(id);
+        return userFacade.find(id);
     }
 
     @Override
     public List<User> findAll() throws Exception {
-        return dbUser.findAll();
+        return userFacade.findAll();
     }
     
 }

@@ -4,7 +4,7 @@
  */
 package co.edu.sena.exerciseagentea.view;
 
-import co.edu.sena.exerciseagentea.MessageUtils.MessageUtils;
+import co.edu.sena.exerciseagentea.utils.MessageUtils;
 import co.edu.sena.exerciseagentea.controller.ILineController;
 import co.edu.sena.exerciseagentea.controller.LineController;
 import co.edu.sena.exerciseagentea.model.Line;

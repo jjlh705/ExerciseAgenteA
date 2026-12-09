@@ -8,13 +8,13 @@ import co.edu.sena.exerciseagentea.model.FatteningLot;
 import java.util.List;
 
 /**
- * Fecha: 02 / 12 / 2026
+ * Fecha: 03 / 12 / 2026
  * @author Juan José Lozano Holguín
-Objetivo: interface controlador FatteningLot 
+ * Objetivo: interface controlador lote de engorde
  */
 public interface IFatteningLotController {
-    public void insert(FatteningLot fattening_lot) throws Exception;
-    public void update(FatteningLot fattening_lot) throws Exception;
+    public void insert(FatteningLot fatteningLot) throws Exception;
+    public void update(FatteningLot fatteningLot) throws Exception;
     public void delete(int id) throws Exception;
     public FatteningLot find(int id) throws Exception;
     public List<FatteningLot> findAll() throws Exception;

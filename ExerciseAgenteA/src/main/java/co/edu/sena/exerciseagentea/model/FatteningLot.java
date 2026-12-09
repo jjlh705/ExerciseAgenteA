@@ -1,52 +1,99 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package co.edu.sena.exerciseagentea.model;
 
-import java.sql.Date;
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 
 /**
- * Fecha: 02 / 12 / 2026
- * @author Juan José Lozano Holguín
- * Objetivo: modelo lote engorde
+ *
+ * @author Aprendiz
  */
-public class FatteningLot {
-    private int id;
-    private String lot_code;
+@Entity
+@Table(name = "fattening_lot")
+@NamedQueries({
+    @NamedQuery(name = "FatteningLot.findAll", query = "SELECT f FROM FatteningLot f"),
+    @NamedQuery(name = "FatteningLot.findById", query = "SELECT f FROM FatteningLot f WHERE f.id = :id"),
+    @NamedQuery(name = "FatteningLot.findByLotCode", query = "SELECT f FROM FatteningLot f WHERE f.lotCode = :lotCode"),
+    @NamedQuery(name = "FatteningLot.findByBirthdate", query = "SELECT f FROM FatteningLot f WHERE f.birthdate = :birthdate"),
+    @NamedQuery(name = "FatteningLot.findByDensity", query = "SELECT f FROM FatteningLot f WHERE f.density = :density"),
+    @NamedQuery(name = "FatteningLot.findByInitialNumber", query = "SELECT f FROM FatteningLot f WHERE f.initialNumber = :initialNumber"),
+    @NamedQuery(name = "FatteningLot.findByFinalNumber", query = "SELECT f FROM FatteningLot f WHERE f.finalNumber = :finalNumber"),
+    @NamedQuery(name = "FatteningLot.findByInitialWeight", query = "SELECT f FROM FatteningLot f WHERE f.initialWeight = :initialWeight")})
+public class FatteningLot implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Basic(optional = false)
+    @Column(name = "id")
+    private Integer id;
+    @Basic(optional = false)
+    @Column(name = "lot_code")
+    private String lotCode;
+    @Basic(optional = false)
+    @Column(name = "birthdate")
+    @Temporal(TemporalType.DATE)
     private Date birthdate;
-    private int density;
-    private int initial_number;
-    private int final_number;
-    private Double initial_weight;
-    private Line line_id;
-    private Shed shed_id;
+    @Column(name = "density")
+    private Integer density;
+    @Column(name = "initial_number")
+    private Integer initialNumber;
+    @Column(name = "final_number")
+    private Integer finalNumber;
+    // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
+    @Column(name = "initial_weight")
+    private BigDecimal initialWeight;
+    @JoinColumn(name = "line_id", referencedColumnName = "id")
+    @ManyToOne
+    private Line lineId;
+    @JoinColumn(name = "shed_id", referencedColumnName = "id")
+    @ManyToOne
+    private Shed shedId;
 
     public FatteningLot() {
     }
 
-    public FatteningLot(int id, String lot_code, Date birthdate, int density, int initial_number, int final_number, Double initial_weight, Line line_id, Shed shed_id) {
+    public FatteningLot(Integer id) {
         this.id = id;
-        this.lot_code = lot_code;
-        this.birthdate = birthdate;
-        this.density = density;
-        this.initial_number = initial_number;
-        this.final_number = final_number;
-        this.initial_weight = initial_weight;
-        this.line_id = line_id;
-        this.shed_id = shed_id;
     }
 
-    public int getId() {
+    public FatteningLot(Integer id, String lotCode, Date birthdate) {
+        this.id = id;
+        this.lotCode = lotCode;
+        this.birthdate = birthdate;
+    }
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
-    public String getLot_code() {
-        return lot_code;
+    public String getLotCode() {
+        return lotCode;
     }
 
-    public void setLot_code(String lot_code) {
-        this.lot_code = lot_code;
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
     }
 
     public Date getBirthdate() {
@@ -57,77 +104,77 @@ public class FatteningLot {
         this.birthdate = birthdate;
     }
 
-    public int getDensity() {
+    public Integer getDensity() {
         return density;
     }
 
-    public void setDensity(int density) {
+    public void setDensity(Integer density) {
         this.density = density;
     }
 
-    public int getInitial_number() {
-        return initial_number;
+    public Integer getInitialNumber() {
+        return initialNumber;
     }
 
-    public void setInitial_number(int initial_number) {
-        this.initial_number = initial_number;
+    public void setInitialNumber(Integer initialNumber) {
+        this.initialNumber = initialNumber;
     }
 
-    public int getFinal_number() {
-        return final_number;
+    public Integer getFinalNumber() {
+        return finalNumber;
     }
 
-    public void setFinal_number(int final_number) {
-        this.final_number = final_number;
+    public void setFinalNumber(Integer finalNumber) {
+        this.finalNumber = finalNumber;
     }
 
-    public Double getInitial_weight() {
-        return initial_weight;
+    public BigDecimal getInitialWeight() {
+        return initialWeight;
     }
 
-    public void setInitial_weight(Double initial_weight) {
-        this.initial_weight = initial_weight;
+    public void setInitialWeight(BigDecimal initialWeight) {
+        this.initialWeight = initialWeight;
     }
 
-    public Line getLine_id() {
-        return line_id;
+    public Line getLineId() {
+        return lineId;
     }
 
-    public void setLine_id(Line line_id) {
-        this.line_id = line_id;
+    public void setLineId(Line lineId) {
+        this.lineId = lineId;
     }
 
-    public Shed getShed_id() {
-        return shed_id;
+    public Shed getShedId() {
+        return shedId;
     }
 
-    public void setShed_id(Shed shed_id) {
-        this.shed_id = shed_id;
+    public void setShedId(Shed shedId) {
+        this.shedId = shedId;
     }
 
-    // Métodos para obtener y establecer la línea
-
-    public Line getLine() {
-        return line_id;
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (id != null ? id.hashCode() : 0);
+        return hash;
     }
 
-    public void setLine(Line line) {
-        this.line_id = line;
-    }
-
-    // Métodos para obtener y establecer el galpón
-
-    public Shed getShed() {
-        return shed_id;
-    }
-
-    public void setShed(Shed shed) {
-        this.shed_id = shed;
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof FatteningLot)) {
+            return false;
+        }
+        FatteningLot other = (FatteningLot) object;
+        if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
+            return false;
+        }
+        return true;
     }
 
     @Override
     public String toString() {
-        return "Fattening_lot{ id=" + id + ", lot_code=" + lot_code + ", birthdate=" + birthdate + ", density=" + density + ", initial_number=" + initial_number
-            + ", final_number=" + final_number + ", initial_weight=" + initial_weight + ", line_id=" + line_id + ", shed_id=" + shed_id + '}';
+        return "co.edu.sena.exerciseagentea.model.FatteningLot[ id=" + id + " ]";
     }
+    
 }

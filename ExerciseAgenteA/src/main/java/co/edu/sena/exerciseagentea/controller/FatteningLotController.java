@@ -4,70 +4,172 @@
  */
 package co.edu.sena.exerciseagentea.controller;
 
-import co.edu.sena.exerciseagentea.db.DBFatteningLot;
 import co.edu.sena.exerciseagentea.model.FatteningLot;
+import co.edu.sena.exerciseagentea.persistence.FatteningLotFacade;
+import java.math.BigDecimal;
 import java.util.List;
 
+
 /**
- * Fecha: 02 / 12 / 2026
+ * Fecha: 03 / 12 / 2026
  * @author Juan José Lozano Holguín
-Objetivo: controlador FatteningLot 
+ * Objetivo: controlador lote de engorde
  */
 public class FatteningLotController implements IFatteningLotController {
-    private final DBFatteningLot dbFattening_lot = new DBFatteningLot();
+    private FatteningLotFacade fatteningLotFacade = new FatteningLotFacade();    
 
     @Override
-    public void insert(FatteningLot fattening_lot) throws Exception {
-        validarLote(fattening_lot);
-        if (fattening_lot.getLot_code() == null | fattening_lot.getLot_code().trim().isEmpty()) {
-            throw new Exception("El código del lote es obligatorio");
+    public void insert(FatteningLot fatteningLot) throws Exception {
+        if(fatteningLot == null)
+        {
+            throw new Exception("El lote está vacío");
         }
-        dbFattening_lot.insert(fattening_lot);
+        
+        if("".equals(fatteningLot.getLotCode()))
+        {
+            throw new Exception("El número de lote es obligatorio");
+        }
+        
+        if(fatteningLot.getBirthdate() == null)
+        {
+            throw new Exception("La fecha de nacimiento es obligatoria");
+        }
+        
+        if(fatteningLot.getDensity() == 0)
+        {
+            throw new Exception("La densidad es obligatoria");
+        }
+        
+        if(fatteningLot.getInitialNumber() == 0)
+        {
+            throw new Exception("El número inicial es obligatorio");
+        }
+        
+        if(fatteningLot.getFinalNumber() == 0)
+        {
+            throw new Exception("El número final es obligatorio");
+        }
+        
+        if(fatteningLot.getFinalNumber() > fatteningLot.getInitialNumber())
+        {
+            throw new Exception("El número final no puede ser mayor al número inicial");
+        }
+        
+        if(fatteningLot.getInitialWeight() == BigDecimal.ZERO)
+        {
+            throw new Exception("El peso inicial es obligatorio");
+        }        
+        
+        if(fatteningLot.getLineId() == null)
+        {
+            throw new Exception("La línea es obligatoria");
+        }
+        
+        if(fatteningLot.getShedId() == null)
+        {
+            throw new Exception("el galpón es obligatorio");
+        }
+        
+        fatteningLotFacade.create(fatteningLot);
     }
 
     @Override
-    public void update(FatteningLot fattening_lot) throws Exception {
-        validarLote(fattening_lot);
-        if (fattening_lot.getId() <= 0) {
-            throw new Exception("El ID es obligatorio");
+    public void update(FatteningLot fatteningLot) throws Exception {
+        if(fatteningLot == null)
+        {
+            throw new Exception("El lote está vacío");
         }
-        if (find(fattening_lot.getId()) == null) {
+        
+        if(fatteningLot.getId() == 0)
+        {
+            throw new Exception("El id es obligatorio");
+        }
+        
+        if("".equals(fatteningLot.getLotCode()))
+        {
+            throw new Exception("El número de lote es obligatorio");
+        }
+        
+        if(fatteningLot.getBirthdate() == null)
+        {
+            throw new Exception("La fecha de nacimiento es obligatoria");
+        }
+        
+        if(fatteningLot.getDensity() == 0)
+        {
+            throw new Exception("La densidad es obligatoria");
+        }
+        
+        if(fatteningLot.getInitialNumber() == 0)
+        {
+            throw new Exception("El número inicial es obligatorio");
+        }
+        
+        if(fatteningLot.getFinalNumber() == 0)
+        {
+            throw new Exception("El número final es obligatorio");
+        }
+        
+        if(fatteningLot.getFinalNumber() > fatteningLot.getInitialNumber())
+        {
+            throw new Exception("El número final no puede ser mayor al número inicial");
+        }
+        
+        if(fatteningLot.getInitialWeight() == BigDecimal.ZERO)
+        {
+            throw new Exception("El peso inicial es obligatorio");
+        }        
+        
+        if(fatteningLot.getLineId() == null)
+        {
+            throw new Exception("La línea es obligatoria");
+        }
+        
+        if(fatteningLot.getShedId() == null)
+        {
+            throw new Exception("el galpón es obligatorio");
+        }               
+        
+        //verificar existencia antes de actualizar
+        FatteningLot fatteningLotExist = find(fatteningLot.getId());
+        if(fatteningLotExist == null)
+        {
             throw new Exception("No existe el registro a actualizar");
         }
-        dbFattening_lot.update(fattening_lot);
+        
+        fatteningLotFacade.edit(fatteningLot);
     }
 
     @Override
     public void delete(int id) throws Exception {
-        if (id <= 0) {
-            throw new Exception("El ID es obligatorio");
+        if(id == 0)
+        {
+            throw new Exception("El id es obligatorio");
         }
-        if (find(id) == null) {
-            throw new Exception("No existe el registro a eliminar");
+        
+        //verificar existencia de la linea a eliminar
+        FatteningLot fatteningLotExist = find(id);
+        if(fatteningLotExist == null)
+        {
+            throw new Exception("No existe el registro a actualizar");
         }
-        dbFattening_lot.delete(id);
+        
+        fatteningLotFacade.remove(fatteningLotExist);
     }
 
     @Override
     public FatteningLot find(int id) throws Exception {
-        if (id <= 0) {
-            throw new Exception("El ID debe ser mayor que cero");
+        if(id == 0)
+        {
+            throw new Exception("El id es obligatorio");
         }
-        return dbFattening_lot.find(id);
+        
+        return fatteningLotFacade.find(id);
     }
 
     @Override
     public List<FatteningLot> findAll() throws Exception {
-        return dbFattening_lot.findAll();
+        return fatteningLotFacade.findAll();
     }
-
-    private void validarLote(FatteningLot fattening_lot)
-            throws Exception {
-        if (fattening_lot == null) {
-            throw new Exception("El lote de engorde está vacío");
-        }
-        if (fattening_lot.getLine() == null || fattening_lot.getShed() == null) {
-            throw new Exception("Debe seleccionar una línea y un galpón");
-        }
-    }
+    
 }
