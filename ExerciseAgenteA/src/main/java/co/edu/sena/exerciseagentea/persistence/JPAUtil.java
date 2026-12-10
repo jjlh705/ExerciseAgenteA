@@ -9,8 +9,9 @@ import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
 
 /**
- *
- * @author sena
+ * Fecha: 09 / 12 / 2026
+ * @author Juan José Lozano Holguín
+ * Objetivo: 
  */
 public class JPAUtil {
     private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("co.edu.sena_ExerciseAgenteA_jar_1.0-SNAPSHOTPU");

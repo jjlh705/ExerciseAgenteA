@@ -10,8 +10,9 @@ import javax.persistence.EntityTransaction;
 import javax.persistence.criteria.CriteriaQuery;
 
 /**
- *
- * @author sena
+ * Fecha: 09 / 12 / 2026
+ * @author Juan José Lozano Holguín
+ * Objetivo: 
  */
 public abstract class AbstractFacade<T> {
 
